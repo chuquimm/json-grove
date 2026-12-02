@@ -1,1 +1,20 @@
-{ "placeholder": "JsonEditor coming soon" }
+{
+  "save": "Save",
+  "saving": "Saving...",
+  "saveShortcut": "Save (Ctrl/Cmd+S)",
+  "unsavedChanges": "Unsaved changes",
+  "jsonlBadge": "JSONL",
+  "jsonlRootArrayRequired": "JSONL files must have a JSON array at the root.",
+  "jsonlInvalidLine": "Line {line} is not valid JSON.",
+  "modeHints": {
+    "tree": "Tree mode — browse and edit structured nodes",
+    "text": "Text mode — edit raw JSON directly",
+    "table": "Table mode — edit arrays as rows and columns"
+  },
+  "changedOnDisk": {
+    "message": "This file changed on disk while you have unsaved edits.",
+    "reload": "Reload from disk",
+    "keepMine": "Keep my version",
+    "keepConflictHint": "Keeping your version. Saving will fail with a conflict until you reload from disk."
+  }
+}
