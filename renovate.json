@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "minimumReleaseAge": "3 days",
+  "rangeStrategy": "pin",
+  "packageRules": [
+    {
+      "groupName": "vue-vite-vitest",
+      "matchPackageNames": [
+        "vue",
+        "vue-i18n",
+        "vue-tsc",
+        "/^@vue\\//",
+        "vite",
+        "/^@vitejs\\//",
+        "vitest",
+        "/^@vitest\\//"
+      ]
+    },
+    {
+      "groupName": "lint",
+      "matchPackageNames": [
+        "eslint",
+        "/^eslint-/",
+        "/^@eslint\\//",
+        "@antfu/eslint-config"
+      ]
+    },
+    {
+      "groupName": "playwright",
+      "matchPackageNames": [
+        "@playwright/test",
+        "/^playwright/"
+      ]
+    },
+    {
+      "groupName": "github-actions",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "pinDigests": true
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

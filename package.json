@@ -2,10 +2,21 @@
   "name": "json-grove",
   "type": "module",
   "version": "0.0.0",
-  "private": true,
   "packageManager": "pnpm@12.25.1",
   "description": "Local-first JSON explorer and editor you open from the terminal.",
   "license": "MIT",
+  "homepage": "https://github.com/chuquimm/json-grove#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chuquimm/json-grove.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chuquimm/json-grove/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "keywords": [
     "json",
     "jsonl",
