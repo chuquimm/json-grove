@@ -1,1 +1,61 @@
-{ "placeholder": "ProfilePanel próximamente" }
+{
+  "title": "Perfil de datos",
+  "updating": "Actualizando…",
+  "summary": {
+    "records": "{n} registro | {n} registros",
+    "fields": "{n} campo | {n} campos",
+    "maxDepth": "Profundidad {depth}",
+    "depthTruncated": "Profundidad {depth}+ (truncada)",
+    "issues": "{n} problema | {n} problemas"
+  },
+  "controls": {
+    "filterLabel": "Filtrar campos",
+    "filterPlaceholder": "Filtrar rutas o tipos…",
+    "clearFilter": "Limpiar filtro",
+    "sortLabel": "Ordenar por",
+    "sort": {
+      "issues": "Problemas primero",
+      "path": "Ruta (A–Z)",
+      "presence": "Presencia"
+    }
+  },
+  "states": {
+    "empty": "Abre un archivo JSON o JSONL para inspeccionar su estructura.",
+    "loading": "Analizando la estructura de datos…",
+    "invalidTitle": "No se puede perfilar un JSON inválido",
+    "invalidDescription": "Corrige los errores de sintaxis en el editor para ver el perfil de datos.",
+    "noFields": "No se encontraron campos en este archivo.",
+    "noMatches": "Ningún campo coincide con tu filtro."
+  },
+  "types": {
+    "string": "string",
+    "number": "number",
+    "boolean": "boolean",
+    "null": "null",
+    "object": "object",
+    "array": "array"
+  },
+  "flags": {
+    "mixedTypes": "Tipos mixtos",
+    "optional": "Opcional",
+    "alwaysNull": "Siempre null"
+  },
+  "field": {
+    "presence": "{percent}% presente",
+    "presenceRatio": "{present} / {parent}",
+    "nullPercent": "{percent}% null",
+    "expand": "Mostrar detalles de {path}",
+    "collapse": "Ocultar detalles de {path}",
+    "copyPath": "Copiar JSONPath {path}",
+    "copied": "Copiado {path}",
+    "examples": "Ejemplos",
+    "noExamples": "Sin ejemplos primitivos",
+    "distinct": "{n} valor distinto | {n} valores distintos",
+    "distinctCapped": "1000+ valores distintos",
+    "numberRange": "Rango",
+    "stringLength": "Longitud",
+    "chars": "{min}–{max} carácter | {min}–{max} caracteres",
+    "typeBreakdown": "Tipos",
+    "jsonPath": "JSONPath"
+  }
+}
