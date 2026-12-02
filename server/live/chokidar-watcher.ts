@@ -28,7 +28,7 @@ export function createChokidarWatcher(
     },
   })
 
-  async function publishChange(path: string): Promise<void> {
+  async function publishIfReadable(path: string): Promise<void> {
     if (closed || !tracked.has(path))
       return
     try {
@@ -46,15 +46,15 @@ export function createChokidarWatcher(
       })
     }
     catch {
-      // Transient read errors (e.g. file vanished mid-write) are ignored; unlink will notify removal.
+
     }
   }
 
   watcher.on('change', (path) => {
-    void publishChange(path)
+    void publishIfReadable(path)
   })
   watcher.on('add', (path) => {
-    void publishChange(path)
+    void publishIfReadable(path)
   })
   watcher.on('unlink', (path) => {
     if (!closed && tracked.has(path))

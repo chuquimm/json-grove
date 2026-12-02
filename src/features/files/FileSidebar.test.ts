@@ -71,13 +71,13 @@ describe('file sidebar', () => {
         return {
           path: '/work/fixtures',
           entries: [
+            { name: 'nested', path: '/work/fixtures/nested', kind: 'directory' },
             {
               name: 'sample.json',
               path: '/work/fixtures/sample.json',
               kind: 'file',
               size: 1536,
             },
-            { name: 'nested', path: '/work/fixtures/nested', kind: 'directory' },
           ],
         }
       }
