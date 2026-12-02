@@ -3,14 +3,14 @@ import process from 'node:process'
 import { serve } from '@hono/node-server'
 import { createApp } from './app.ts'
 import { loadConfig } from './config.ts'
+import { createChokidarWatcher } from './live/chokidar-watcher.ts'
 import { createEventHub } from './live/event-hub.ts'
-import { createNoopWatcher } from './live/file-watcher.ts'
 import { attachSocketServer } from './live/socket-server.ts'
 import { readPackageVersion } from './package-version.ts'
 
 const config = loadConfig()
 const hub = createEventHub()
-const watcher = createNoopWatcher()
+const watcher = createChokidarWatcher(config, hub)
 const app = createApp({
   config,
   watcher,
