@@ -1,1 +1,16 @@
-{ "placeholder": "FileSidebar coming soon" }
+{
+  "roots": "Allowed folders",
+  "breadcrumbs": "Current folder path",
+  "goUp": "Go up one folder",
+  "refresh": "Refresh folder",
+  "entries": "Files and folders",
+  "loading": "Loading folder...",
+  "empty": "No JSON files or folders here.",
+  "retry": "Try again",
+  "confirmDiscardTitle": "Unsaved changes",
+  "confirmDiscard": "You have unsaved changes. Discard them and open {name}?",
+  "discardAndOpen": "Discard and open",
+  "cancel": "Cancel",
+  "liveConnected": "Live updates on",
+  "liveReconnecting": "Reconnecting..."
+}
