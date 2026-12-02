@@ -2,7 +2,7 @@ import type { IncomingMessage, Server } from 'node:http'
 import type { Duplex } from 'node:stream'
 import type { ServerConfig } from '../config.ts'
 import type { EventHub } from './event-hub.ts'
-import { WebSocketServer } from 'ws'
+import { WebSocket, WebSocketServer } from 'ws'
 import { WS_PATH, WS_PROTOCOL, WS_TOKEN_PROTOCOL_PREFIX } from '../../contracts/api.ts'
 import { buildAllowedHosts, buildAllowedOrigins, isAllowedRequest } from '../security/allowed-hosts.ts'
 import { tokensMatch } from '../security/token.ts'
@@ -40,7 +40,10 @@ export function attachSocketServer(server: Server, config: ServerConfig, hub: Ev
     if (sockets.clients.size >= MAX_CLIENTS)
       return reject(socket, 503)
     sockets.handleUpgrade(request, socket, head, (client) => {
-      const unsubscribe = hub.subscribe(event => client.send(JSON.stringify(event)))
+      const unsubscribe = hub.subscribe((event) => {
+        if (client.readyState === WebSocket.OPEN)
+          client.send(JSON.stringify(event))
+      })
       client.on('message', () => client.close(1008))
       client.on('close', unsubscribe)
     })
