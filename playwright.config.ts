@@ -21,14 +21,16 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], locale: 'es-PE' },
     },
   ],
-  webServer: {
-    command: 'node dist/server/main.js',
-    url: `http://localhost:${E2E_PORT}/api/health`,
-    reuseExistingServer: false,
-    env: {
-      JGROVE_PORT: String(E2E_PORT),
-      JGROVE_TOKEN: E2E_TOKEN,
-      JGROVE_ROOTS: FIXTURES_DIR,
-    },
-  },
+  webServer: process.env.JGROVE_E2E_EXTERNAL
+    ? undefined
+    : {
+        command: 'node dist/server/main.js',
+        url: `http://localhost:${E2E_PORT}/api/health`,
+        reuseExistingServer: false,
+        env: {
+          JGROVE_PORT: String(E2E_PORT),
+          JGROVE_TOKEN: E2E_TOKEN,
+          JGROVE_ROOTS: FIXTURES_DIR,
+        },
+      },
 })

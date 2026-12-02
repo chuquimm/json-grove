@@ -68,6 +68,34 @@ test.describe('editor', () => {
     })
   })
 
+  test('warns before leaving with unsaved changes only', async ({ page }, testInfo) => {
+    const dialogs: string[] = []
+    page.on('dialog', async (dialog) => {
+      dialogs.push(dialog.type())
+      await dialog.dismiss()
+    })
+
+    await openApp(page, tempFileName)
+    await expect(page.getByTitle(fixturePath(tempFileName))).toBeVisible()
+    await page.close({ runBeforeUnload: true })
+    expect(dialogs).toEqual([])
+
+    const dirtyPage = await page.context().newPage()
+    dirtyPage.on('dialog', async (dialog) => {
+      dialogs.push(dialog.type())
+      await dialog.dismiss()
+    })
+    await openApp(dirtyPage, tempFileName)
+    await dirtyPage.getByRole('button', { name: 'text', exact: true }).click()
+    await dirtyPage.locator('.cm-content').click()
+    await dirtyPage.keyboard.insertText(' ')
+    await dirtyPage.keyboard.press('ControlOrMeta+a')
+    await dirtyPage.keyboard.insertText('{"name":"unsaved"}')
+    await expect(dirtyPage.getByText(UNSAVED_LABELS[testInfo.project.name]!)).toBeVisible()
+    await dirtyPage.close({ runBeforeUnload: true })
+    await expect.poll(() => dialogs).toEqual(['beforeunload'])
+  })
+
   test('disables save while text mode content is invalid', async ({ page }, testInfo) => {
     const locale = testInfo.project.name
     const saveButton = page.getByRole('button', { name: SAVE_LABELS[locale]! })

@@ -255,9 +255,23 @@ onBeforeUnmount(() => {
   border-bottom: 0;
 }
 
-.editor-host :deep(.jse-menu .jse-button.jse-selected) {
-  background: var(--color-accent);
-  color: var(--color-canvas);
+.editor-host :deep(.jse-menu .jse-button.jse-group-button) {
+  border-color: var(--color-border);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    color 200ms,
+    background-color 200ms;
+}
+
+.editor-host :deep(.jse-menu .jse-button.jse-group-button:hover) {
+  color: var(--color-fg);
+}
+
+.editor-host :deep(.jse-menu .jse-button.jse-group-button.jse-selected) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
   font-weight: 500;
 }
 </style>
