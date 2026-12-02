@@ -1,0 +1,21 @@
+[tools]
+node = "26.14.0"
+pnpm = "12.25.1"
+
+[env]
+JGROVE_PORT = "47615"
+
+[tasks.dev]
+run = "pnpm dev"
+
+[tasks.check]
+run = "pnpm check"
+
+[tasks.test]
+run = "pnpm test"
+
+[tasks.build]
+run = "pnpm build"
+
+[tasks.e2e]
+run = "pnpm build && pnpm e2e"

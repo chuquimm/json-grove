@@ -1,0 +1,22 @@
+{
+  "name": "json-grove",
+  "tagline": "Explore and edit your JSON locally",
+  "language": "Language",
+  "languages": { "en": "English", "es": "Español" },
+  "regions": { "files": "Files", "editor": "Editor", "profile": "Data profile" },
+  "emptyState": "Open a file from the sidebar or run {command} in your terminal.",
+  "errors": {
+    "bad_request": "The request was not valid.",
+    "unauthorized": "This session is not authorized. Open json-grove again from your terminal.",
+    "forbidden_host": "Request blocked: unexpected host.",
+    "forbidden_origin": "Request blocked: unexpected origin.",
+    "outside_root": "That path is outside the folders json-grove is allowed to open.",
+    "not_found": "File or folder not found.",
+    "unsupported_type": "Only .json and .jsonl files are supported.",
+    "too_large": "The file is larger than the configured limit.",
+    "invalid_json": "The content is not valid JSON.",
+    "conflict": "The file changed on disk since you opened it.",
+    "internal": "Something went wrong on the server.",
+    "network": "Cannot reach the json-grove server."
+  }
+}

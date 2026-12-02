@@ -1,0 +1,71 @@
+{
+  "name": "json-grove",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.25.1",
+  "description": "Local-first JSON explorer and editor you open from the terminal.",
+  "license": "MIT",
+  "keywords": [
+    "json",
+    "jsonl",
+    "viewer",
+    "editor",
+    "cli",
+    "local"
+  ],
+  "bin": {
+    "jgrove": "./dist/cli/main.js",
+    "json-grove": "./dist/cli/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=26.14.0"
+  },
+  "scripts": {
+    "dev": "pnpm run --parallel \"/^dev:/\"",
+    "dev:web": "vite",
+    "dev:server": "node --watch server/main.ts",
+    "build": "vue-tsc -b && vite build && tsc -p tsconfig.server.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "vue-tsc -b",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "chokidar": "6.0.0",
+    "citty": "0.2.2",
+    "hono": "4.13.23",
+    "open": "11.0.4",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "10.0.0",
+    "@fontsource/fira-code": "5.3.0",
+    "@fontsource/fira-sans": "5.3.0",
+    "@lucide/vue": "1.82.0",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-vue": "6.0.11",
+    "@vue/test-utils": "2.6.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-format": "2.0.1",
+    "eslint-plugin-vuejs-accessibility": "2.6.3",
+    "happy-dom": "21.0.4",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vanilla-jsoneditor": "3.13.1",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "vue": "3.5.46",
+    "vue-i18n": "11.4.24",
+    "vue-tsc": "3.3.14"
+  }
+}
