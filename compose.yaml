@@ -1,0 +1,25 @@
+services:
+  json-grove:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - 127.0.0.1:${JGROVE_PORT:-47615}:${JGROVE_PORT:-47615}
+    environment:
+      JGROVE_HOST: 0.0.0.0
+      JGROVE_PORT: ${JGROVE_PORT:-47615}
+      JGROVE_TOKEN: ${JGROVE_TOKEN:-}
+      JGROVE_ROOTS: ${JGROVE_ROOTS:-${HOME}}
+      JGROVE_POLL: ${JGROVE_POLL:-0}
+    volumes:
+      - ${JGROVE_ROOTS:-${HOME}}:${JGROVE_ROOTS:-${HOME}}:rw
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    restart: unless-stopped
+    init: true

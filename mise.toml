@@ -19,3 +19,9 @@ run = "pnpm build"
 
 [tasks.e2e]
 run = "pnpm build && pnpm e2e"
+
+[tasks."docker:up"]
+run = "docker compose up -d --build"
+
+[tasks."docker:down"]
+run = "docker compose down"
