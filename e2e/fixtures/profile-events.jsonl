@@ -1,0 +1,3 @@
+{"event":"prompt","tokens":120,"ok":true}
+{"event":"completion","tokens":"240","ok":true,"model":"small"}
+{"event":"prompt","tokens":85,"ok":false}
