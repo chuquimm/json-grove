@@ -1,1 +1,16 @@
-{ "placeholder": "FileSidebar próximamente" }
+{
+  "roots": "Carpetas permitidas",
+  "breadcrumbs": "Ruta de la carpeta actual",
+  "goUp": "Subir una carpeta",
+  "refresh": "Actualizar carpeta",
+  "entries": "Archivos y carpetas",
+  "loading": "Cargando carpeta...",
+  "empty": "No hay archivos JSON ni carpetas aquí.",
+  "retry": "Reintentar",
+  "confirmDiscardTitle": "Cambios sin guardar",
+  "confirmDiscard": "Tienes cambios sin guardar. ¿Descartarlos y abrir {name}?",
+  "discardAndOpen": "Descartar y abrir",
+  "cancel": "Cancelar",
+  "liveConnected": "Actualización en vivo",
+  "liveReconnecting": "Reconectando..."
+}
