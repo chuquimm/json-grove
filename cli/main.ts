@@ -1,11 +1,12 @@
 #!/usr/bin/env node
+import { dirname } from 'node:path'
 import process from 'node:process'
 import { defineCommand, runMain } from 'citty'
 import open from 'open'
 import { buildLaunchUrl } from './build-launch-url.ts'
 import { resolveTarget } from './resolve-target.ts'
 import { assertTargetInsideRoots, checkHealth, fetchRoots, waitForHealth } from './server-probe.ts'
-import { isDockerAvailable, startDockerServer } from './start-docker.ts'
+import { findComposeFile, isDockerAvailable, startDockerServer } from './start-docker.ts'
 import { startLocalServer } from './start-local.ts'
 import { loadOrCreateToken } from './token-store.ts'
 
@@ -25,13 +26,24 @@ async function runCli(args: { path: string, local: boolean, port?: string, open:
   const port = parsePort(args.port)
   const target = await resolveTarget(args.path)
   const token = process.env.JGROVE_TOKEN || await loadOrCreateToken()
+  const composeFile = args.local
+    ? undefined
+    : findComposeFile()
+  const fallbackRoot = target.kind === 'directory'
+    ? target.path
+    : dirname(target.path)
 
   if (await checkHealth(port)) {
     const roots = await fetchRoots(port, token)
     assertTargetInsideRoots(target, roots)
   }
-  else if (!args.local && await isDockerAvailable()) {
-    await startDockerServer({ port, token })
+  else if (composeFile && await isDockerAvailable()) {
+    await startDockerServer({
+      composeFile,
+      fallbackRoot,
+      port,
+      token,
+    })
     await waitForHealth(port)
     const roots = await fetchRoots(port, token)
     assertTargetInsideRoots(target, roots)

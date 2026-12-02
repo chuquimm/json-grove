@@ -11,6 +11,8 @@ const COMPOSE_CANDIDATES = ['../compose.yaml', '../../compose.yaml'] as const
 const DOCKER_CHECK_TIMEOUT_MS = 3000
 
 export interface StartDockerOptions {
+  composeFile: string
+  fallbackRoot: string
   port: number
   token: string
   env?: NodeJS.ProcessEnv
@@ -26,16 +28,13 @@ export async function isDockerAvailable(): Promise<boolean> {
   }
 }
 
-export function resolveComposeFile(fromUrl: string = import.meta.url): string {
-  for (const candidate of COMPOSE_CANDIDATES) {
-    const candidatePath = fileURLToPath(new URL(candidate, fromUrl))
-    if (existsSync(candidatePath))
-      return candidatePath
-  }
-  throw new Error('Could not locate compose.yaml for json-grove.')
+export function findComposeFile(fromUrl: string = import.meta.url): string | undefined {
+  return COMPOSE_CANDIDATES
+    .map(candidate => fileURLToPath(new URL(candidate, fromUrl)))
+    .find(candidatePath => existsSync(candidatePath))
 }
 
-export function resolveDockerRoots(env: NodeJS.ProcessEnv = process.env): string {
+export function resolveDockerRoots(fallback: string, env: NodeJS.ProcessEnv = process.env): string {
   if (env.JGROVE_ROOTS)
     return env.JGROVE_ROOTS
   const home = env.HOME || homedir()
@@ -45,12 +44,11 @@ export function resolveDockerRoots(env: NodeJS.ProcessEnv = process.env): string
       return realpathSync(devDir)
   }
   catch {}
-  return realpathSync(home)
+  return fallback
 }
 
-export async function startDockerServer({ port, token, env = process.env }: StartDockerOptions): Promise<void> {
-  const composeFile = resolveComposeFile()
-  const roots = resolveDockerRoots(env)
+export async function startDockerServer({ composeFile, fallbackRoot, port, token, env = process.env }: StartDockerOptions): Promise<void> {
+  const roots = resolveDockerRoots(fallbackRoot, env)
   await execFileAsync(
     'docker',
     [

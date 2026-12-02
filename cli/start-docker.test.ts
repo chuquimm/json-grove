@@ -19,7 +19,7 @@ afterEach(async () => {
 describe('resolveDockerRoots', () => {
   it('prefers explicit JGROVE_ROOTS from env', async () => {
     const home = await createTempHome()
-    expect(resolveDockerRoots({ HOME: home, JGROVE_ROOTS: '/custom/root' })).toBe('/custom/root')
+    expect(resolveDockerRoots('/target', { HOME: home, JGROVE_ROOTS: '/custom/root' })).toBe('/custom/root')
   })
 
   it('defaults to $HOME/dev when that directory exists', async () => {
@@ -27,12 +27,12 @@ describe('resolveDockerRoots', () => {
     const devDir = join(home, 'dev')
     await mkdir(devDir)
 
-    expect(resolveDockerRoots({ HOME: home })).toBe(await realpath(devDir))
+    expect(resolveDockerRoots('/target', { HOME: home })).toBe(await realpath(devDir))
   })
 
-  it('falls back to $HOME when $HOME/dev does not exist', async () => {
+  it('falls back to the target folder instead of mounting $HOME', async () => {
     const home = await createTempHome()
 
-    expect(resolveDockerRoots({ HOME: home })).toBe(await realpath(home))
+    expect(resolveDockerRoots('/target', { HOME: home })).toBe('/target')
   })
 })
