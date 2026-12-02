@@ -1,1 +1,61 @@
-{ "placeholder": "ProfilePanel coming soon" }
+{
+  "title": "Data profile",
+  "updating": "Updating…",
+  "summary": {
+    "records": "{n} record | {n} records",
+    "fields": "{n} field | {n} fields",
+    "maxDepth": "Depth {depth}",
+    "depthTruncated": "Depth {depth}+ (truncated)",
+    "issues": "{n} issue | {n} issues"
+  },
+  "controls": {
+    "filterLabel": "Filter fields",
+    "filterPlaceholder": "Filter paths or types…",
+    "clearFilter": "Clear filter",
+    "sortLabel": "Sort by",
+    "sort": {
+      "issues": "Issues first",
+      "path": "Path (A–Z)",
+      "presence": "Presence"
+    }
+  },
+  "states": {
+    "empty": "Open a JSON or JSONL file to inspect its structure.",
+    "loading": "Analyzing data structure…",
+    "invalidTitle": "Cannot profile invalid JSON",
+    "invalidDescription": "Fix the syntax errors in the editor to see the data profile.",
+    "noFields": "No fields found in this file.",
+    "noMatches": "No fields match your filter."
+  },
+  "types": {
+    "string": "string",
+    "number": "number",
+    "boolean": "boolean",
+    "null": "null",
+    "object": "object",
+    "array": "array"
+  },
+  "flags": {
+    "mixedTypes": "Mixed types",
+    "optional": "Optional",
+    "alwaysNull": "Always null"
+  },
+  "field": {
+    "presence": "{percent}% present",
+    "presenceRatio": "{present} / {parent}",
+    "nullPercent": "{percent}% null",
+    "expand": "Show details for {path}",
+    "collapse": "Hide details for {path}",
+    "copyPath": "Copy JSONPath {path}",
+    "copied": "Copied {path}",
+    "examples": "Examples",
+    "noExamples": "No primitive examples",
+    "distinct": "{n} distinct value | {n} distinct values",
+    "distinctCapped": "1000+ distinct values",
+    "numberRange": "Range",
+    "stringLength": "Length",
+    "chars": "{min}–{max} char | {min}–{max} chars",
+    "typeBreakdown": "Types",
+    "jsonPath": "JSONPath"
+  }
+}
