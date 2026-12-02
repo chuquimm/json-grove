@@ -1,1 +1,20 @@
-{ "placeholder": "JsonEditor próximamente" }
+{
+  "save": "Guardar",
+  "saving": "Guardando...",
+  "saveShortcut": "Guardar (Ctrl/Cmd+S)",
+  "unsavedChanges": "Cambios sin guardar",
+  "jsonlBadge": "JSONL",
+  "jsonlRootArrayRequired": "Los archivos JSONL deben tener un arreglo JSON en la raíz.",
+  "jsonlInvalidLine": "La línea {line} no es JSON válido.",
+  "modeHints": {
+    "tree": "Modo árbol — explora y edita nodos estructurados",
+    "text": "Modo texto — edita JSON sin formato directamente",
+    "table": "Modo tabla — edita arreglos como filas y columnas"
+  },
+  "changedOnDisk": {
+    "message": "Este archivo cambió en disco mientras tienes ediciones sin guardar.",
+    "reload": "Recargar desde disco",
+    "keepMine": "Conservar mi versión",
+    "keepConflictHint": "Conservando tu versión. Guardar fallará con un conflicto hasta que recargues desde disco."
+  }
+}
